@@ -6,7 +6,6 @@ export const socialLinks = {
     snapchat: "https://www.snapchat.com/add/ferhaanrafiq",
     x: "https://x.com/ferhaanrafiq",
     reddit: "https://www.reddit.com/user/ferhaanrafiq",
-    discord: "https://discord.com/users/YOUR_DISCORD_USER_ID", // must be numeric ID, not username
     pinterest: "https://pinterest.com/ferhaanrafiq",
     threads: "https://threads.com/ferhaanrafiq",
     facebook: "https://facebook.com/ferhaanrafiq",

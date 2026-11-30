@@ -1,4 +1,6 @@
 export const contactInfo = {
-    email: "info@farhanali.org",
-    phoneNumber: "+92 300 1174715",
+    fullName: "Ferhaan Rafiq",
+    firstName: "Ferhaan",
+    email: "info@ferhaan.com",
+    phoneNumber: "+92 306 8834528",
 };

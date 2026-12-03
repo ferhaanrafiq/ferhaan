@@ -1,36 +1,36 @@
 import Swup from 'swup';
 import SwupMorphPlugin from 'swup-morph-plugin';
 import gsap from 'gsap';
-import { select, selectAll, selectByClass, selectById } from '../utils/select.js';
+import { selectAll, selectByClass, selectById } from '../utils/select.js';
 import SwupScriptsPlugin from '@swup/scripts-plugin';
 import SwupHeadPlugin from '@swup/head-plugin';
 
-
 export function initSwup() {
     const initView = selectById('swup');
-    // Page transition container
     const ptcontainer = selectByClass('pt-container');
     const columns = selectAll('.pt-column');
 
+    // Guard early before instantiating Swup
+    if (columns.length === 0) return;
+
     const swup = new Swup({
-        animationSelector: false,
+        animationSelector: false, // False because GSAP hooks handle animations
         plugins: [
+            new SwupScriptsPlugin({
+                head: true,
+                body: true,
+                optin: true, // data-swup-reload-script
+            }),
             new SwupMorphPlugin({
                 containers: ['#nav-links', '#menu-links']
             }),
             new SwupHeadPlugin({ persistAssets: true }),
-            new SwupScriptsPlugin({
-                body: true,
-                optin: true, // data-swup-reload-script
-            })
         ]
     });
 
-    if (columns.length === 0) return;
-
+    // Initial landing transition
     gsap.set(ptcontainer, { pointerEvents: 'auto' });
     gsap.set(columns, { y: '0%' });
-
     if (initView) gsap.set(initView, { y: '10vh' });
 
     const initTl = gsap.timeline({
@@ -43,27 +43,27 @@ export function initSwup() {
     initTl.to(columns, {
         y: '-100%',
         duration: 0.7,
-        ease: "power2.inOut",
+        ease: 'power2.inOut',
         stagger: 0.05,
-        delay: .1
+        delay: 0.1
     }, 0);
 
     if (initView) {
         initTl.to(initView, {
             y: '0%',
             duration: 0.7,
-            ease: "power2.inOut"
+            ease: 'power2.inOut'
         }, 0.05);
     }
 
+    // Exit transition
     swup.hooks.replace('animation:out:await', async () => {
         const tl = gsap.timeline();
         const liveView = selectById('swup');
 
         gsap.set(ptcontainer, { pointerEvents: 'auto' });
-        gsap.set(columns, { y: '100%' }); // Start stairs at bottom
+        gsap.set(columns, { y: '100%' });
 
-        // Old view container animates UP and away, staying within screen bounds
         if (liveView) {
             tl.to(liveView, {
                 y: '-10vh',
@@ -72,7 +72,6 @@ export function initSwup() {
             }, 0);
         }
 
-        // Stairs sweep upward simultaneously
         tl.to(columns, {
             y: '0%',
             duration: 0.7,
@@ -83,14 +82,14 @@ export function initSwup() {
         await tl;
     });
 
+    // Enter transition
     swup.hooks.replace('animation:in:await', async () => {
+
         const tl = gsap.timeline();
         const liveView = selectById('swup');
 
-        // Instantly stage the incoming new page container at the bottom
         if (liveView) gsap.set(liveView, { y: '10vh' });
 
-        // Stairs clear out through the top
         tl.to(columns, {
             y: '-100%',
             duration: 0.7,
@@ -98,7 +97,6 @@ export function initSwup() {
             stagger: 0.05
         }, 0);
 
-        // New page content settles into the center
         if (liveView) {
             tl.to(liveView, {
                 y: '0%',
@@ -109,10 +107,26 @@ export function initSwup() {
 
         await tl;
 
-        // Reset state loops
         gsap.set(columns, { y: '100%' });
         gsap.set(ptcontainer, { pointerEvents: 'none' });
     });
 
-    return swup
+    // Broadcast Swup lifecycle events for page-specific scripts
+    swup.hooks.on('visit:start', (visit) => {
+        window.dispatchEvent(new CustomEvent('swup:visit:start', { detail: visit }));
+    });
+
+    swup.hooks.on('content:replace', (visit) => {
+        window.dispatchEvent(new CustomEvent('swup:content:replace', { detail: visit }));
+    });
+
+    swup.hooks.on('page:view', (visit) => {
+        window.dispatchEvent(new CustomEvent('swup:page:view', { detail: visit }));
+    });
+
+    swup.hooks.on('visit:end', (visit) => {
+        window.dispatchEvent(new CustomEvent('swup:visit:end', { detail: visit }));
+    });
+
+    return swup;
 }

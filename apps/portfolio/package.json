@@ -1,4 +1,8 @@
 {
+   "overrides": {
+    "@astrojs/compiler-binding": "0.5.2",
+    "@astrojs/compiler-binding-linux-x64-gnu": "0.5.2"
+  },
   "name": "portfolio",
   "type": "module",
   "version": "0.0.1",

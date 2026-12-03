@@ -5,18 +5,18 @@ import RootLayout from "../layouts/RootLayout.astro";
 import { type Metadata } from "../types/Metadata";
 
 const metadata: Metadata = {
-    title: "Contact • Farhan Ali",
+    title: "Contact • Ferhaan Rafiq",
     description:
-        "I'm Farhan Ali, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch.",
+        "I'm Ferhaan Rafiq, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch.",
     openGraph: {
-        title: "Contact • Farhan Ali",
+        title: "Contact • Ferhaan Rafiq",
         description:
-            "I'm Farhan Ali, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch.",
+            "I'm Ferhaan Rafiq, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch.",
     },
     twitter: {
-        title: "Contact • Farhan Ali",
+        title: "Contact • Ferhaan Rafiq",
         description:
-            "I'm Farhan Ali, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch.",
+            "I'm Ferhaan Rafiq, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch.",
     },
 };
 
@@ -342,8 +342,6 @@ const socialPlatforms = [
                                 class="cf-turnstile"
                                 data-theme="light"
                                 data-sitekey="0x4AAAAAAGcbnJqGgUui_oFY"
-                                data-callback="onTurnstileSuccess"
-                                ata-expired-callback="onTurnstileExpired"
                             ></div>
 
                             <!-- Error Headline -->
@@ -543,14 +541,37 @@ const socialPlatforms = [
             </div>
         </div>
         <script
-            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onloadTurnstileCallback"
             async
             defer
             data-swup-reload-script
         ></script>
         <script is:inline data-swup-reload-script>
-            const counter = document.getElementById("count");
-            const textarea = document.getElementById("message");
+            var counter = document.getElementById("count");
+            var turnstileWidgetId = null;
+            var resetBtnTimeout = null;
+
+            function initTurnstile() {
+                const container = document.querySelector(".cf-turnstile");
+                if (!container || typeof turnstile === "undefined") return;
+
+                if (turnstileWidgetId !== null) {
+                    try {
+                        turnstile.remove(turnstileWidgetId);
+                    } catch (e) {}
+                }
+
+                container.innerHTML = "";
+                turnstileWidgetId = turnstile.render(container, {
+                    sitekey: container.dataset.sitekey,
+                });
+            }
+
+            if (typeof turnstile !== "undefined") {
+                initTurnstile();
+            } else {
+                window.onloadTurnstileCallback = initTurnstile;
+            }
 
             async function submitContactForm(e) {
                 e.preventDefault();
@@ -575,18 +596,14 @@ const socialPlatforms = [
                 }
 
                 //Check if Cloudflare Turnstile actually loaded (fails if network dropped mid-load or blocked)
-                if (
-                    window.turnstile === undefined ||
-                    window.turnstile === null ||
-                    !window.turnstile
-                ) {
+                if (!window.turnstile) {
                     errorHeadline.dataset.state = "true";
                     errorHeadlineText.innerText =
                         "Network connection problem. Could not load security check.";
                     return;
                 }
 
-                const token = turnstile.getResponse();
+                const token = turnstile.getResponse(turnstileWidgetId);
 
                 if (!token) {
                     ((errorHeadline.dataset.state = "true"),
@@ -629,20 +646,24 @@ const socialPlatforms = [
 
                     const result = await res.json();
                     form.reset();
-                    turnstile?.reset();
+                    turnstile?.reset(turnstileWidgetId);
                     resetCharCounter();
                 } catch (error) {
-                    ((errorHeadline.dataset.state = "true"),
-                        (errorHeadlineText.innerText = "Your Network Connection is Unstable. Try again"),
-                        (submitBtn.dataset.state = "failed"),
-                        (formFields.disabled = false));
+                    errorHeadline.dataset.state = "true";
+                    errorHeadlineText.innerText =
+                        "Your Network Connection is Unstable. Try again";
+                    submitBtn.dataset.state = "failed";
+                    formFields.disabled = false;
                     return;
                 }
 
-                ((submitBtn.dataset.state = "sent"),
-                    (formFields.disabled = false),
-                    form.reset(),
-                    setTimeout(() => (submitBtn.dataset.state = "send"), 6000));
+                submitBtn.dataset.state = "sent";
+                formFields.disabled = false;
+                form.reset();
+                resetBtnTimeout = setTimeout(
+                    () => (submitBtn.dataset.state = "send"),
+                    6000,
+                );
             }
 
             function validateNotEmpty(e) {
@@ -669,6 +690,40 @@ const socialPlatforms = [
                     counter.style.color = "var(--color-text)";
                 }
             }
+
+            window.addEventListener(
+                "swup:visit:start",
+                async () => {
+                    // 1. Destroy Turnstile widget
+                    if (
+                        turnstileWidgetId !== null &&
+                        typeof turnstile !== "undefined"
+                    ) {
+                        try {
+                            turnstile.remove(turnstileWidgetId);
+                        } catch (e) {}
+                        turnstileWidgetId = null;
+                    }
+
+                    // 2. Cancel pending button timeout
+                    if (resetBtnTimeout !== null) {
+                        clearTimeout(resetBtnTimeout);
+                        resetBtnTimeout = null;
+                    }
+
+                    // 3. Wipe page variables & functions from memory
+                    counter = undefined;
+                    window.onloadTurnstileCallback = undefined;
+                    initTurnstile = undefined;
+                    submitContactForm = undefined;
+                    validateNotEmpty = undefined;
+                    resetCharCounter = undefined;
+                    updateCharCount = undefined;
+                },
+                {
+                    once: true,
+                },
+            );
         </script>
     </main>
 </RootLayout>

@@ -1,23 +1,685 @@
 ---
+import { contactInfo } from "../config/contactInfo";
+import { socialLinks } from "../config/socialLinks";
 import RootLayout from "../layouts/RootLayout.astro";
 import { type Metadata } from "../types/Metadata";
 
 const metadata: Metadata = {
-	title: "Contact • Farhan Ali",
-    description: "I'm Farhan Ali, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch.",
+    title: "Contact • Farhan Ali",
+    description:
+        "I'm Farhan Ali, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch.",
     openGraph: {
         title: "Contact • Farhan Ali",
-        description: "I'm Farhan Ali, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch."
+        description:
+            "I'm Farhan Ali, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch.",
     },
     twitter: {
         title: "Contact • Farhan Ali",
-        description: "I'm Farhan Ali, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch."
+        description:
+            "I'm Farhan Ali, a software engineer building deep software, fast web experiences, and simple interfaces. View my portfolio, GitHub projects, and get in touch.",
     },
 };
+
+const contactDetails = [
+    { label: contactInfo.email, href: `mailto:${contactInfo.email}` },
+    { label: contactInfo.phoneNumber, href: `tel:${contactInfo.phoneNumber}` },
+];
+const socialPlatforms = [
+    { label: "Instagram", href: socialLinks.instagram },
+    { label: "X (Twitter)", href: socialLinks.x },
+    { label: "Linkedin", href: socialLinks.linkedin },
+    { label: "Tiktok", href: socialLinks.tiktok },
+    { label: "Snapchat", href: socialLinks.snapchat },
+    { label: "Youtube", href: socialLinks.youtube },
+    { label: "Threads", href: socialLinks.threads },
+];
 ---
 
+<style>
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--color-text-faint);
+    }
+    input:hover,
+    textarea:hover {
+        border-color: var(--color-border-hover) !important;
+    }
+    input:focus,
+    textarea:focus {
+        border-color: var(--color-border-focus) !important;
+    }
 
+    input:user-invalid,
+    textarea:user-invalid {
+        border-color: var(--color-red-invalid) !important;
+    }
+
+    .btn-submit[data-state="send"] .btn-spinner {
+        opacity: 0 !important;
+    }
+
+    .btn-submit[data-state="send"] .t {
+        transform: translateY(-100%) !important;
+    }
+
+    .btn-submit[data-state="send"] .d {
+        transform: translateY(0%) !important;
+    }
+
+    .btn-submit[data-state="sending"] .btn-spinner {
+        opacity: 1 !important;
+        animation: spin 0.8s linear infinite;
+    }
+
+    .btn-submit[data-state="sending"] .inner {
+        transform: translateX(calc(var(--sfu) * 0)) !important;
+    }
+
+    .btn-submit[data-state="sending"] .btn-spinner .btn-spinner-track {
+        stroke-dasharray: 1, 150;
+        stroke-dashoffset: 0;
+        animation: spinner-dash 1.5s ease-in-out infinite;
+    }
+
+    .btn-submit[data-state="sending"] .d {
+        transform: translateY(-100%) !important;
+        color: var(--color-bg-surface-dark) !important;
+    }
+
+    .btn-submit[data-state="sending"] .ing {
+        transform: translateY(0%) !important;
+        color: var(--color-text-light) !important;
+    }
+
+    .btn-submit[data-state="sending"] .t {
+        transform: translateY(100%) !important;
+        color: var(--color-text-light) !important;
+    }
+
+    .btn-submit[data-state="sent"] .ing {
+        transform: translateY(-100%) !important;
+        color: var(--color-bg-surface-dark) !important;
+    }
+
+    .btn-submit[data-state="sent"] .t {
+        transform: translateY(0%) !important;
+        color: var(--color-text-light) !important;
+    }
+
+    .btn-submit[data-state="sent"] .d {
+        transform: translateY(100%) !important;
+        color: var(--color-text-light) !important;
+    }
+
+    .btn-submit[data-state="sent"] .btn-spinner {
+        opacity: 0 !important;
+    }
+
+    .form-fields:disabled .btn-submit {
+        color: var(--color-text-light);
+        opacity: 1;
+    }
+
+    .form-fields:disabled input,
+    .form-fields:disabled textarea,
+    .form-fields:disabled button {
+        cursor: not-allowed !important;
+    }
+
+    .btn-submit[data-state="failed"] .send-text {
+        transform: translateY(-100%) !important;
+    }
+
+    .btn-submit[data-state="failed"] .retry-text {
+        transform: translateY(0%) !important;
+    }
+
+    .btn-submit[data-state="failed"] {
+        background-color: var(--color-red-invalid) !important;
+    }
+
+    .btn-submit[data-state="failed"] .retry-text .icon {
+        animation: spin 3s cubic-bezier(1, 1, 1, 1) infinite;
+    }
+
+    .error-headline[data-state="true"] {
+        opacity: 1 !important;
+    }
+
+    @keyframes spinner-dash {
+        0% {
+            stroke-dasharray: 1, 150;
+            stroke-dashoffset: 0;
+        }
+        50% {
+            stroke-dasharray: 42, 150;
+            stroke-dashoffset: -16;
+        }
+        100% {
+            stroke-dasharray: 42, 150;
+            stroke-dashoffset: -56;
+        }
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    @media (max-width: 1024px) {
+        .contact .heading {
+            font-size: calc(var(--sfu) * 5) !important;
+        }
+    }
+    @media (max-width: 640px) {
+        .contact .heading {
+            font-size: calc(var(--sfu) * 4) !important;
+        }
+        .contact .main-container {
+            flex-direction: column;
+        }
+        .contact .main-container .form-container {
+            width: 100% !important;
+        }
+        .contact {
+            padding-bottom: calc(var(--sfu) * 6) !important;
+        }
+    }
+</style>
 
 <RootLayout path="/contact" metadata={metadata}>
-    Contact
+    <main
+        id="swup"
+        class="contact"
+        style="width: 100%; height: 100%; display: flex; justify-content: center; padding: calc(var(--sfu)*1.75); 
+        padding-bottom: calc(var(--sfu)*12.5); max-width: var(--size-container); margin-inline: auto;"
+    >
+        <div style="width: 100%; max-width: calc(var(--sfu)*54); margin-top: calc(var(--sfu)*8)">
+            <div class="heading" style="font-size: calc(var(--sfu)*7);">
+                Let's Connect?
+            </div>
+
+            <div
+                class="main-container"
+                style="width: 100%; display: flex; gap: calc(var(--sfu)*7.5); padding-top: calc(var(--sfu)*7);"
+            >
+                <div class="form-container" style="width: 60%;">
+                    <p style="font-size: calc(var(--sfu)*2); padding: 0 0 calc(var(--sfu)*1);">
+                        Got an idea or a quick question?
+                        <!-- <br> Send a message below. -->
+                    </p>
+
+                    <div style="height: 1px; width: 100%; background-color: var(--color-text-faint); margin: calc(var(--sfu)*.5) 0;"></div>
+
+                    <form
+                        onsubmit="submitContactForm(event)"
+                        style="width: 100%; padding-top: calc(var(--sfu)*1.25);"
+                    >
+                        <fieldset
+                            class="form-fields"
+                            style="width: 100%; display: flex; flex-direction: column; gap: calc(var(--sfu)*1); border: none;"
+                        >
+                            <div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*1);">
+                                <p style="font-size: calc(var(--sfu)*1); color: var(--color-text);">
+                                    Your Name
+                                </p>
+                                <input
+                                    required
+                                    pattern=".*[^ ].*"
+                                    name="name"
+                                    type="text"
+                                    minlength="2"
+                                    maxlength="100"
+                                    placeholder="John Doe"
+                                    spellcheck="false"
+                                    style="padding: calc(var(--sfu)*.75); border-radius: calc(var(--sfu)*.3); 
+                                font-size: calc(var(--sfu)*1); background-color: var(--color-bg-surface); border: 1px solid var(--color-border);
+                                color: var(--color-text); outline: none; 
+                                "
+                                />
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*1);">
+                                <p style="font-size: calc(var(--sfu)*1); color: var(--color-text);">
+                                    Email
+                                </p>
+                                <input
+                                    required
+                                    name="email"
+                                    type="email"
+                                    minlength="3"
+                                    maxlength="254"
+                                    placeholder="john@doe.com"
+                                    spellcheck="false"
+                                    style="padding: calc(var(--sfu)*.75); border-radius: calc(var(--sfu)*.3); 
+                                font-size: calc(var(--sfu)*1); background-color: var(--color-bg-surface); border: 1px solid var(--color-border);
+                                color: var(--color-text); outline: none; 
+                        "
+                                />
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*1);">
+                                <p style="font-size: calc(var(--sfu)*1); color: var(--color-text);">
+                                    Topic (Optional)
+                                </p>
+                                <input
+                                    pattern=".*[^ ].*"
+                                    name="topic"
+                                    type="text"
+                                    minlength="3"
+                                    maxlength="100"
+                                    placeholder="Project Idea"
+                                    style="padding: calc(var(--sfu)*.75); border-radius: calc(var(--sfu)*.3); 
+                                font-size: calc(var(--sfu)*1); background-color: var(--color-bg-surface); border: 1px solid var(--color-border);
+                                color: var(--color-text); outline: none; 
+                                "
+                                />
+                            </div>
+
+                            <div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*1);">
+                                <div style="display: flex; justify-content: space-between; align-items: end;">
+                                    <p style="font-size: calc(var(--sfu)*1); color: var(--color-text);">
+                                        Message
+                                    </p>
+                                    <p
+                                        id="counter"
+                                        style="font-size: calc(var(--sfu)*.675); color: var(--color-text-muted);"
+                                    >
+                                        <span
+                                            id="count"
+                                            style="color: var(--color-text);
+                                        font-size: calc(var(--sfu)*.875)
+                                        "
+                                        >
+                                            0
+                                        </span>
+                                        /1500 characters
+                                    </p>
+                                </div>
+                                <textarea
+                                    id="message"
+                                    oninput="updateCharCount(event); validateNotEmpty(event)"
+                                    required
+                                    name="message"
+                                    rows="5"
+                                    minlength="2"
+                                    maxlength="1500"
+                                    placeholder="What's on your mind? Drop your thoughts or project details here..."
+                                    style="padding: calc(var(--sfu)*.75); border-radius: calc(var(--sfu)*.3); 
+                                font-size: calc(var(--sfu)*1); background-color: var(--color-bg-surface); border: 1px solid var(--color-border);
+                                color: var(--color-text); outline: none; resize: vertical; min-height: calc((var(--sfu) * 1.5) + 1lh);
+                                max-height: calc((var(--sfu) * 1.5) + 8lh); font-family: inherit;
+                                "
+                                />
+                            </div>
+
+                            <p
+                                style="display: flex; align-items: center; gap: calc(var(--sfu)*.25); color: var(--color-text-muted); 
+                                margin-bottom: calc(var(--sfu)*2.5);"
+                            >
+                                <svg
+                                    width="1em"
+                                    height="1em"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                                Typically replies within{" "}
+                                <span style="color: var(--color-text);">
+                                    24 hours
+                                </span>
+                            </p>
+
+                            <!-- Turnstile - Security check -->
+                            <div
+                                class="cf-turnstile"
+                                data-theme="light"
+                                data-sitekey="0x4AAAAAAGcbnJqGgUui_oFY"
+                                data-callback="onTurnstileSuccess"
+                                ata-expired-callback="onTurnstileExpired"
+                            ></div>
+
+                            <!-- Error Headline -->
+                            <div
+                                class="error-headline"
+                                data-state="false"
+                                style="color: var(--color-red-invalid); display: flex; align-items: center; gap: calc(var(--sfu)*.25);
+                                opacity: 0; transition: opacity .2s ease-in-out;"
+                            >
+                                <svg
+                                    style="font-size: calc(var(--sfu)*1);"
+                                    xmlns="http://w3.org"
+                                    width="1em"
+                                    height="1em"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <circle cx="12" cy="12" r="10" />
+                                    <line x1="12" y1="8" x2="12" y2="12" />
+                                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                                </svg>
+                                <p class="text">Network connection error!</p>
+                            </div>
+
+                            <!-- Submit button -->
+                            <button
+                                type="submit"
+                                class="btn-submit"
+                                data-state="submit"
+                                style="padding: calc(var(--sfu)*.75); font-size: calc(var(--sfu)*1); border-radius: calc(var(--sfu)*.3);
+                                    cursor: pointer; background-color: var(--color-bg-surface-dark); border: none;
+                                    transition: all .2s ease-in-out;"
+                            >
+                                <div
+                                    class="inner"
+                                    style="display: flex; align-items: center; justify-content: center; position: relative;
+                                        transform: translateX(calc(var(--sfu)*-1)); transition: .2s ease-in-out;"
+                                >
+                                    <div style="position: relative; overflow: hidden;">
+                                        <div style="display: flex; gap: calc(var(--sfu)*.25);">
+                                            <svg
+                                                class="btn-spinner"
+                                                style="font-size: calc(var(--sfu)*1); opacity: 0; transition: .2s ease-in-out;"
+                                                width="1em"
+                                                height="1em"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2.5"
+                                            >
+                                                <circle
+                                                    class="btn-spinner-track"
+                                                    cx="12"
+                                                    cy="12"
+                                                    r="9"
+                                                    stroke="currentColor"
+                                                    stroke-width="2.5"
+                                                    stroke-linecap="round"
+                                                />
+                                            </svg>
+                                            <span
+                                                class="send-text"
+                                                style="display: flex; transition: transform .2s ease-in-out;"
+                                            >
+                                                Sen
+                                                <span style="position: relative; display: block; overflow: hidden;">
+                                                    <span style="color: var(--color-bg-surface-dark); position: relative;">
+                                                        bbbb
+                                                    </span>
+                                                    <span
+                                                        class="d"
+                                                        style="position: absolute; top: 0; left: 0; transition: transform .2s ease-in-out, color 0s ease .2s;"
+                                                    >
+                                                        d
+                                                    </span>
+                                                    <span
+                                                        class="ing"
+                                                        style="position: absolute; top: 0; left: 0; transition: transform .2s ease-in-out, color 0s ease .2s; transform: translateY(100%);"
+                                                    >
+                                                        ding
+                                                    </span>
+                                                    <span
+                                                        class="t"
+                                                        style="position: absolute; top: 0; left: 0; transition: transform .2s ease-in-out, color 0s ease .2s; 
+                                        transform: translateY(100%); color: var(--color-bg-surface-dark);"
+                                                    >
+                                                        t
+                                                    </span>
+                                                </span>
+                                            </span>
+                                        </div>
+
+                                        <span
+                                            class="retry-text"
+                                            style="position: absolute; top: 0; left: 0; transform: translateY(100%); display: flex; gap: calc(var(--sfu)*.3);
+                                            transition: transform .2s ease-in-out;
+                                        "
+                                        >
+                                            <svg
+                                                class="icon"
+                                                style="font-size: calc(var(--sfu)*1);"
+                                                xmlns="http://w3.org"
+                                                width="1em"
+                                                height="1em"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            >
+                                                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                                                <path d="M21 3v5h-5" />
+                                            </svg>
+                                            Retry
+                                        </span>
+                                    </div>
+                                </div>
+                            </button>
+                        </fieldset>
+                    </form>
+                </div>
+
+                <div style="width: fit-content; display: flex; flex-direction: column; gap: calc(var(--sfu)*2.5);">
+                    <div class="">
+                        <p style="color: var(--color-text-muted); font-size: calc(var(--sfu)*.75)">
+                            Contact Details
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*.5); padding-top: calc(var(--sfu)*1);">
+                            {contactDetails.map(({ label, href }) => (
+                                <a
+                                    data-active={null}
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="line-reveal-trigger"
+                                    style="position: relative; width: fit-content;"
+                                >
+                                    {label}
+                                    <div
+                                        class="line-to-reveal"
+                                        style="
+                                            position: absolute; 
+                                            bottom: -10%;
+                                            left: 0; 
+                                            display: block; 
+                                            width: 100%; 
+                                            height: 1px; 
+                                            background-color: var(--color-text);
+                                            transition: transform .8s cubic-bezier(0.075, 0.82, 0.165, 1) .3s; 
+                                            transform: scaleX(0);
+                                            transform-origin: left; 
+                                        "
+                                    />
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div class="">
+                        <p style="color: var(--color-text-muted); font-size: calc(var(--sfu)*.75)">
+                            Social Platform
+                        </p>
+                        <div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*.5); padding-top: calc(var(--sfu)*1);">
+                            {socialPlatforms.map(({ label, href }) => (
+                                <a
+                                    data-active={null}
+                                    href={href}
+                                    class="line-reveal-trigger"
+                                    style="position: relative; width: fit-content;"
+                                >
+                                    {label}
+                                    <div
+                                        class="line-to-reveal"
+                                        style="
+                                            position: absolute; 
+                                            bottom: -10%;
+                                            left: 0; 
+                                            display: block; 
+                                            width: 100%; 
+                                            height: 1px; 
+                                            background-color: var(--color-text);
+                                            transition: transform .8s cubic-bezier(0.075, 0.82, 0.165, 1) .3s; 
+                                            transform: scaleX(0);
+                                            transform-origin: left; 
+                                        "
+                                    />
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <script
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            async
+            defer
+            data-swup-reload-script
+        ></script>
+        <script is:inline data-swup-reload-script>
+            const counter = document.getElementById("count");
+            const textarea = document.getElementById("message");
+
+            async function submitContactForm(e) {
+                e.preventDefault();
+
+                const form = e.target;
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData.entries());
+
+                const submitBtn = form.querySelector(".btn-submit");
+                const formFields = form.querySelector(".form-fields");
+                const errorHeadline = form.querySelector(".error-headline");
+                const errorHeadlineText = form.querySelector(
+                    ".error-headline .text",
+                );
+
+                // Check if the browser is offline first
+                if (!navigator.onLine) {
+                    errorHeadline.dataset.state = "true";
+                    errorHeadlineText.innerText =
+                        "Check your internet and try again. ";
+                    return;
+                }
+
+                //Check if Cloudflare Turnstile actually loaded (fails if network dropped mid-load or blocked)
+                if (
+                    window.turnstile === undefined ||
+                    window.turnstile === null ||
+                    !window.turnstile
+                ) {
+                    errorHeadline.dataset.state = "true";
+                    errorHeadlineText.innerText =
+                        "Network connection problem. Could not load security check.";
+                    return;
+                }
+
+                const token = turnstile.getResponse();
+
+                if (!token) {
+                    ((errorHeadline.dataset.state = "true"),
+                        (errorHeadlineText.innerText =
+                            "Please complete the security check."));
+                    return;
+                }
+
+                const payload = {
+                    domain: window.location.hostname,
+                    pageUrl: window.location.href,
+                    name: data.name,
+                    subject: data.topic,
+                    email: data.email,
+                    message: data.message,
+                    turnstile_token: token,
+                };
+
+                ((submitBtn.dataset.state = "sending"),
+                    (formFields.disabled = true),
+                    (errorHeadline.dataset.state = "false"));
+
+                try {
+                    const res = await fetch("https://forms.ferhaan.com", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify(payload),
+                    });
+
+                    if (!res.ok) {
+                        ((errorHeadline.dataset.state = "true"),
+                            (errorHeadlineText.innerText =
+                                "Something went wrong. Try again"),
+                            (submitBtn.dataset.state = "failed"),
+                            (formFields.disabled = false));
+                        return;
+                    }
+
+                    const result = await res.json();
+                    form.reset();
+                    turnstile?.reset();
+                    resetCharCounter();
+                } catch (error) {
+                    ((errorHeadline.dataset.state = "true"),
+                        (errorHeadlineText.innerText = "Your Network Connection is Unstable. Try again"),
+                        (submitBtn.dataset.state = "failed"),
+                        (formFields.disabled = false));
+                    return;
+                }
+
+                ((submitBtn.dataset.state = "sent"),
+                    (formFields.disabled = false),
+                    form.reset(),
+                    setTimeout(() => (submitBtn.dataset.state = "send"), 6000));
+            }
+
+            function validateNotEmpty(e) {
+                const field = e.target;
+                const isOnlySpaces = field.value.trim().length === 0;
+
+                field.setCustomValidity(
+                    isOnlySpaces ? "Please enter at least one character." : "",
+                );
+            }
+
+            function resetCharCounter() {
+                counter.style.color = "var(--color-text)";
+                counter.innerText = "0";
+            }
+
+            function updateCharCount(e) {
+                const count = e.target.value.length;
+                counter.textContent = count;
+
+                if (count >= 1500) {
+                    counter.style.color = "var(--color-red-invalid)";
+                } else {
+                    counter.style.color = "var(--color-text)";
+                }
+            }
+        </script>
+    </main>
 </RootLayout>
+
+<!-- Prototype
+{
+  "domain": "ferhaan.com",
+  "pageUrl": "https://ferhaan.com/contact",
+  "name": "David",
+  "email": "david@gmail.com",
+  "subject": "Project Idea",
+  "message": "Hello Ferhaan! I got an idea.",
+  turnstile_token: "",
+} -->

@@ -2,24 +2,31 @@ import Swup from 'swup';
 import SwupMorphPlugin from 'swup-morph-plugin';
 import gsap from 'gsap';
 import { select, selectAll, selectByClass, selectById } from '../utils/select.js';
+import SwupScriptsPlugin from '@swup/scripts-plugin';
+import SwupHeadPlugin from '@swup/head-plugin';
+
 
 export function initSwup() {
+    const initView = selectById('swup');
+    // Page transition container
+    const ptcontainer = selectByClass('pt-container');
+    const columns = selectAll('.pt-column');
+
     const swup = new Swup({
         animationSelector: false,
         plugins: [
             new SwupMorphPlugin({
                 containers: ['#nav-links', '#menu-links']
+            }),
+            new SwupHeadPlugin({ persistAssets: true }),
+            new SwupScriptsPlugin({
+                body: true,
+                optin: true, // data-swup-reload-script
             })
         ]
     });
 
-    // Page transition container
-    const ptcontainer = selectByClass('pt-container');
-    const columns = selectAll('.pt-column');
-
     if (columns.length === 0) return;
-
-    const initView = selectById('swup');
 
     gsap.set(ptcontainer, { pointerEvents: 'auto' });
     gsap.set(columns, { y: '0%' });
@@ -106,4 +113,6 @@ export function initSwup() {
         gsap.set(columns, { y: '100%' });
         gsap.set(ptcontainer, { pointerEvents: 'none' });
     });
+
+    return swup
 }

@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@swup/head-plugin": "^2.3.1",
+    "@swup/scripts-plugin": "^2.1.0",
     "astro": "^7.0.2",
     "gsap": "^3.15.0",
     "swup": "^4.9.2",

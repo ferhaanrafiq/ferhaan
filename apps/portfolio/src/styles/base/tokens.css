@@ -5,17 +5,22 @@
 
   --color-bg-surface-dark: #242424;
   --color-bg-surface-dark-secondary: #414141;
-  --color-bg-surface-light: #FCFFFE;
-  --color-bg-surface-light-secondary: #F0EEED;
-  --color-border-light: #DBDBDB;
+  --color-bg-surface: #FCFFFE;
+  --color-bg-surface-secondary: #F0EEED;
+  
+  --color-border: rgb(230, 230, 230);
+  --color-border-hover: #dadada;
+  --color-border-focus: #bfbebe;
 
   --color-text: #1c1d20;        
   --color-text-light: #ffffff;        
   --color-text-muted: #999da0;  
+  --color-text-faint: #d5d5d5;
 
   --color-green : #6F9C76;
   --color-blue: #6840FF;
   --color-red: #F84131;
+  --color-red-invalid: #F84131;
   --color-light-brown: rgb(191, 163, 138);
   --color-ligh-brown: rgb(106, 66, 31);
   

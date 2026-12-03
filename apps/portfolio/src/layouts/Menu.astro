@@ -1,0 +1,260 @@
+---
+
+
+
+const { path } = Astro.props;
+---
+
+
+
+
+<div
+    class="hamburger-icon-wrapper"
+    style="pointer-events: none; position: fixed; top: calc(var(--sfu)*2); right: calc(var(--sfu)*2); z-index: 15;
+        transition: all .4s cubic-bezier(0.075, 0.82, 0.165, 1);"
+>
+    <label
+        data-magnetic
+        for="menu-switch"
+        class="hamburger-icon"
+        style="width: calc(var(--sfu)*4); height: calc(var(--sfu)*4); border-radius: 50%;
+                border: calc(var(--sfu)*.125) solid var(--color-bg-surface-dark-secondary);
+            background-color: var(--color-bg-surface-dark); cursor: pointer; display: flex; justify-content: center; align-items: center; overflow: hidden;
+            position: relative; transition: scale .5s cubic-bezier(0.075, 0.82, 0.165, 1);
+        "
+    >
+        <div
+            data-magnetic-inner
+            style="z-index: 2; display: flex; flex-direction: column; gap: calc(var(--sfu)*.375);"
+        >
+            <div
+                class="line-top"
+                style="width: calc(var(--sfu)*1.35); height: calc(var(--sfu)*.125); background-color: var(--color-bg);
+                 border-radius: calc(var(--sfu)*.125); transition: transform 0.3s ease;"
+            ></div>
+            <div
+                class="line-bottom"
+                style="width: calc(var(--sfu)*1.35); height: calc(var(--sfu)*.125); background-color: var(--color-bg);
+                 border-radius: calc(var(--sfu)*.125); transition: transform 0.3s ease;"
+            ></div>
+        </div>
+        <div
+            class="bg-active"
+            style="position: absolute; inset: 0; z-index: 1; background-color: var(--color-green); border-radius: 50%;
+                        transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);"
+        ></div>
+    </label>
+</div>
+
+<div
+    id="menu"
+    style="position: fixed; width: calc(var(--sfu)*2); height: calc(var(--sfu)*2); border-radius: 50%; background-color: var(--color-bg-surface-dark);
+            color: var(--color-text-light); display: flex; flex-direction: column; justify-content: space-between; align-items: start;  z-index: 14;
+            overflow: hidden; padding: 0; top: calc(var(--sfu)*3); right: calc(var(--sfu)*3); max-width: calc(var(--sfu)*23);
+            transition: all 0.5s cubic-bezier(0.76, 0, 0.24, 1), scale 0s; scale: 0; 
+        "
+>
+    <div style="color: var(--color-text-muted);">Menu</div>
+
+    <div
+        id="menu-links"
+        style="display: flex; flex-direction: column; gap: calc(var(--sfu)*.25); font-size: calc(var(--sfu)* 2);"
+    >
+        <a
+            href="/"
+            data-active={path == "/" ? true : null}
+            style="display: flex; align-items: center;"
+        >
+            <div
+                class="dot"
+                style="height: calc(var(--sfu)*.5); width: calc(var(--sfu)*.5); background-color: var(--color-text-light); display: inline-block; 
+                border-radius: 50%; position: absolute;"
+            ></div>
+            <span style="display: inline-block;">Home</span>
+        </a>
+        <!-- <a
+                    href="/work/"
+                    data-active={path == "/work" ? true : null}
+                    style="display: flex; align-items: center;"
+                >
+                    <div
+                        class="dot"
+                        style="height: calc(var(--sfu)*.5); width: calc(var(--sfu)*.5); background-color: var(--color-text-light); display: inline-block; 
+                border-radius: 50%; position: absolute;"
+                    >
+                    </div>
+                    <span style="display: inline-block;">Work</span>
+                </a> -->
+        <a
+            href="/about/"
+            data-active={path == "/about" ? true : null}
+            style="display: flex; align-items: center"
+        >
+            <span style="display: inline-block;">About</span>
+            <div
+                class="dot"
+                style="height: calc(var(--sfu)*.5); width: calc(var(--sfu)*.5); background-color: var(--color-text-light); display: inline-block; 
+                border-radius: 50%; position: absolute;"
+            ></div>
+        </a>
+        <a
+            href="/contact/"
+            data-active={path == "/contact" ? true : null}
+            style="display: flex; align-items: center;"
+        >
+            <span style="display: inline-block;">Contact</span>
+            <div
+                class="dot"
+                style="height: calc(var(--sfu)*.5); width: calc(var(--sfu)*.5); background-color: var(--color-text-light); display: inline-block; 
+                border-radius: 50%; position: absolute;"
+            ></div>
+        </a>
+    </div>
+
+    <div
+        class="social-links"
+        style="width: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: calc(var(--sfu)*-0.5)"
+    >
+        <div style="display: flex; gap: calc(var(--sfu)*.5); width: 100%; justify-content: space-evenly;">
+            <a
+                data-magnetic
+                href="https://linkedin.com/in/YOUR_USERNAME"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                style="height: calc(var(--sfu)*3.5); width: calc(var(--sfu)*3.5); border-radius: 50%; background-color: var(--color-bg-surface-dark-secondary); display: flex;
+                            align-items: center; justify-content: center; color: var(--color-text-light, #ffffff); text-decoration: none;
+                            border: calc(var(--sfu)*.0625) solid transparent; flex-shrink: 0;"
+            >
+                <svg
+                    data-magnetic-inner
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+            </a>
+
+            <a
+                data-magnetic
+                href="https://x.com/FaranAli_Dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X (Twitter)"
+                style="height: calc(var(--sfu)*3.5); width: calc(var(--sfu)*3.5); border-radius: 50%; background-color: var(--color-bg-surface-dark-secondary); display: flex;
+                            align-items: center; justify-content: center; color: var(--color-text-light, #ffffff); text-decoration: none; 
+                            border: calc(var(--sfu)*.0625) solid transparent; flex-shrink: 0;"
+            >
+                <svg
+                    data-magnetic-inner
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                    <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+                </svg>
+            </a>
+        </div>
+
+        <div style="display: flex; gap: calc(var(--sfu)*.5); width: 100%; justify-content: space-between;">
+            <a
+                data-magnetic
+                href="https://www.instagram.com/ali_farhan_oop"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                style="height: calc(var(--sfu)*3.5); width: calc(var(--sfu)*3.5); border-radius: 50%; background-color: var(--color-bg-surface-dark-secondary); 
+                            display: flex; align-items: center; justify-content: center; color: var(--color-text-light, #ffffff); text-decoration: none; 
+                            border: calc(var(--sfu)*.0625) solid transparent; flex-shrink: 0;"
+            >
+                <svg
+                    data-magnetic-inner
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <rect
+                        x="2"
+                        y="2"
+                        width="20"
+                        height="20"
+                        rx="5"
+                        ry="5"
+                    ></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+
+            <a
+                data-magnetic
+                href="https://www.tiktok.com/@duferminded"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                style="height: calc(var(--sfu)*3.5); width: calc(var(--sfu)*3.5); border-radius: 50%; background-color: var(--color-bg-surface-dark-secondary); 
+                            display: flex; align-items: center; justify-content: center; color: var(--color-text-light, #ffffff); text-decoration: none;
+                            border: calc(var(--sfu)*.0625) solid transparent; flex-shrink: 0;"
+            >
+                <svg
+                    data-magnetic-inner
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                </svg>
+            </a>
+
+            <a
+                data-magnetic
+                href="https://www.youtube.com/@FarhanAli-l1d4q"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                style="height: calc(var(--sfu)*3.5); width: calc(var(--sfu)*3.5); border-radius: 50%; background-color: var(--color-bg-surface-dark-secondary); display: flex; 
+                            align-items: center; justify-content: center; color: var(--color-text-light, #ffffff); text-decoration: none; 
+                            border: calc(var(--sfu)*.0625) solid transparent; flex-shrink: 0;"
+            >
+                <svg
+                    data-magnetic-inner
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"></path>
+                    <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon>
+                </svg>
+            </a>
+        </div>
+    </div>
+</div>

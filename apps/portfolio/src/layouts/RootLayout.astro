@@ -1,4 +1,5 @@
 ---
+import { site } from "../config/site";
 import "../styles/style.css";
 import { type Metadata, mergeMetadata } from "../types/Metadata";
 
@@ -11,7 +12,7 @@ interface Props {
 
 const { path, metadata: propsMetadata } = Astro.props;
 
-const siteUrl = "https://farhanali.org";
+const siteUrl = site.url;
 const currentPath = path ?? Astro.url.pathname;
 const canonicalUrl = new URL(currentPath, siteUrl).href;
 

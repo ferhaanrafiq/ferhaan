@@ -1,12 +1,7 @@
 ---
-import { contactInfo } from "../config/contactInfo";
-import { site } from "../config/site";
 import "../styles/style.css";
 import { type Metadata, mergeMetadata } from "../types/Metadata";
 
-import Footer from "./Footer.astro";
-import Navbar from "./Navbar.astro";
-import Menu from "./Menu.astro";
 import HomeLayout from "./HomeLayout.astro";
 
 interface Props {
@@ -14,23 +9,29 @@ interface Props {
     metadata?: Metadata;
 }
 
+const { path, metadata: propsMetadata } = Astro.props;
+
+const siteUrl = "https://farhanali.org";
+const currentPath = path ?? Astro.url.pathname;
+const canonicalUrl = new URL(currentPath, siteUrl).href;
+
 const defaultMetadata: Metadata = {
     title: "Ferhaa Rafiq • Software Engineer based in Pakistan",
     description:
-        "Ferhaa Rafiq is a software enginner building deep softwares with simple and clean look",
-    metadataBase: "https://farhanali.org",
+        "Ferhaa Rafiq is a software engineer building deep softwares with simple and clean look",
+    metadataBase: siteUrl,
     authors: [{ name: "Ferhaa Rafiq" }],
     robots: { index: true, follow: true },
     themeColor: "#F0EEED",
     colorScheme: "dark light",
-    alternates: { canonical: "https://farhanali.org" },
+    alternates: { canonical: canonicalUrl },
     manifest: "/site.webmanifest",
     openGraph: {
         type: "website",
-        url: "https://farhanali.org",
+        url: canonicalUrl,
         title: "Ferhaa Rafiq • Software Engineer based in Pakistan",
         description:
-            "Ferhaa Rafiq is a software enginner building deep softwares with simple and clean look",
+            "Ferhaa Rafiq is a software engineer building deep softwares with simple and clean look",
         images: [{ url: "https://farhanali.org/images/social-preview.png" }],
     },
     twitter: {
@@ -38,12 +39,10 @@ const defaultMetadata: Metadata = {
         site: "@farhanali.org",
         title: "Ferhaa Rafiq • Software Engineer based in Pakistan",
         description:
-            "Ferhaa Rafiq is a software enginner building deep softwares with simple and clean look",
+            "Ferhaa Rafiq is a software engineer building deep softwares with simple and clean look",
         images: ["https://farhanali.org/images/social-preview.png"],
     },
 };
-
-const { path = "/", metadata: propsMetadata } = Astro.props;
 
 // Compute field-level merging where child overrides parent
 const metadata = mergeMetadata(defaultMetadata, propsMetadata);
@@ -75,6 +74,7 @@ const twitterImageUrl =
         ? metadata.twitter.images[0]
         : ((metadata.twitter?.images?.[0] as any)?.url ?? ogImageUrl);
 ---
+
 
 <!doctype html>
 <html lang="en">

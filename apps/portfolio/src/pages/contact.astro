@@ -185,6 +185,10 @@ const socialPlatforms = [
         .contact {
             padding-bottom: calc(var(--sfu) * 6) !important;
         }
+
+        .details-section {
+            flex-direction: row !important;
+        }
     }
 </style>
 
@@ -195,8 +199,11 @@ const socialPlatforms = [
         style="width: 100%; height: 100%; display: flex; justify-content: center; padding: calc(var(--sfu)*1.75); 
         padding-bottom: calc(var(--sfu)*12.5); max-width: var(--size-container); margin-inline: auto;"
     >
-        <div style="width: 100%; max-width: calc(var(--sfu)*54); margin-top: calc(var(--sfu)*8)">
-            <div class="heading" style="font-size: calc(var(--sfu)*7);">
+        <div style="width: 100%; max-width: calc(var(--sfu)*54); margin-top: calc(var(--sfu)*10)">
+            <div
+                class="heading"
+                style="font-size: calc(var(--sfu)*7); line-height: .9; letter-spacing: calc(var(--sfu)*-.15);"
+            >
                 Let's Connect?
             </div>
 
@@ -204,8 +211,8 @@ const socialPlatforms = [
                 class="main-container"
                 style="width: 100%; display: flex; gap: calc(var(--sfu)*7.5); padding-top: calc(var(--sfu)*7);"
             >
-                <div class="form-container" style="width: 60%;">
-                    <p style="font-size: calc(var(--sfu)*2); padding: 0 0 calc(var(--sfu)*1);">
+               <div class="form-container" style="width: 60%;">
+                    <p style="font-size: calc(var(--sfu)*2); padding: 0 0 calc(var(--sfu)*1); letter-spacing: calc(var(--sfu)*-.05);">
                         Got an idea or a quick question?
                         <!-- <br> Send a message below. -->
                     </p>
@@ -468,26 +475,27 @@ const socialPlatforms = [
                         </fieldset>
                     </form>
                 </div>
-
-                <div style="width: fit-content; display: flex; flex-direction: column; gap: calc(var(--sfu)*2.5);">
-                    <div class="">
-                        <p style="color: var(--color-text-muted); font-size: calc(var(--sfu)*.75)">
-                            Contact Details
-                        </p>
-                        <div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*.5); padding-top: calc(var(--sfu)*1);">
-                            {contactDetails.map(({ label, href }) => (
-                                <a
-                                    data-active={null}
-                                    href={href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="line-reveal-trigger"
-                                    style="position: relative; width: fit-content;"
-                                >
-                                    {label}
-                                    <div
-                                        class="line-to-reveal"
-                                        style="
+ 
+                <div style="">
+                    <div class="details-section" style="display: flex; flex-direction: column; gap: calc(var(--sfu)*2.5); position: sticky; top: calc(var(--sfu)*1);">
+                        <div>
+                            <p style="color: var(--color-text-muted); font-size: calc(var(--sfu)*.75)">
+                                Contact Details
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*.5); padding-top: calc(var(--sfu)*1);">
+                                {contactDetails.map(({ label, href }) => (
+                                    <a
+                                        data-active={null}
+                                        href={href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="line-reveal-trigger"
+                                        style="position: relative; width: fit-content;"
+                                    >
+                                        {label}
+                                        <div
+                                            class="line-to-reveal"
+                                            style="
                                             position: absolute; 
                                             bottom: -10%;
                                             left: 0; 
@@ -499,28 +507,28 @@ const socialPlatforms = [
                                             transform: scaleX(0);
                                             transform-origin: left; 
                                         "
-                                    />
-                                </a>
-                            ))}
+                                        />
+                                    </a>
+                                ))}
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="">
-                        <p style="color: var(--color-text-muted); font-size: calc(var(--sfu)*.75)">
-                            Social Platform
-                        </p>
-                        <div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*.5); padding-top: calc(var(--sfu)*1);">
-                            {socialPlatforms.map(({ label, href }) => (
-                                <a
-                                    data-active={null}
-                                    href={href}
-                                    class="line-reveal-trigger"
-                                    style="position: relative; width: fit-content;"
-                                >
-                                    {label}
-                                    <div
-                                        class="line-to-reveal"
-                                        style="
+                        <div>
+                            <p style="color: var(--color-text-muted); font-size: calc(var(--sfu)*.75)">
+                                Social Platform
+                            </p>
+                            <div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*.5); padding-top: calc(var(--sfu)*1);">
+                                {socialPlatforms.map(({ label, href }) => (
+                                    <a
+                                        data-active={null}
+                                        href={href}
+                                        class="line-reveal-trigger"
+                                        style="position: relative; width: fit-content;"
+                                    >
+                                        {label}
+                                        <div
+                                            class="line-to-reveal"
+                                            style="
                                             position: absolute; 
                                             bottom: -10%;
                                             left: 0; 
@@ -532,9 +540,10 @@ const socialPlatforms = [
                                             transform: scaleX(0);
                                             transform-origin: left; 
                                         "
-                                    />
-                                </a>
-                            ))}
+                                        />
+                                    </a>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>

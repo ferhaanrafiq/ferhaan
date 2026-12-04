@@ -10,7 +10,7 @@
 
 /* --- Desktop / Cursor ONLY Animations --- */
 @media (hover: hover) {
-  
+
   /* Text Roll Hover Trigger */
   .roll-trigger:hover .text-roll-1 {
     transform: translateY(-100%);

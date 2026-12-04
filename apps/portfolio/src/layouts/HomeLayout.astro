@@ -10,37 +10,7 @@ import Navbar from "./Navbar.astro";
 const { path } = Astro.props;
 ---
 
-<!-- Page Transition Container -->
-<div
-    class="pt-container"
-    style="height: 100vh; width: 100vw; display: flex; position: fixed; top: 0; left: 0; z-index: 20; pointer-events: none; 
-    "
->
-    <div
-        class="pt-column"
-        style="--i: 1; height: 100%; flex: 1; background-color: var(--color-light-brown); border-right: solid 1px rgba(255, 255, 255, 0.2); transition: none !important;"
-    ></div>
-    <div
-        class="pt-column"
-        style="--i: 2; height: 100%; flex: 1; background-color: var(--color-light-brown); border-right: solid calc(var(--sfu)*(.0625)) rgba(255, 255, 255, 0.2); transition: none !important;"
-    ></div>
-    <div
-        class="pt-column"
-        style="--i: 3; height: 100%; flex: 1; background-color: var(--color-light-brown); border-right: solid calc(var(--sfu)*(.0625)) rgba(255, 255, 255, 0.2); transition: none !important;"
-    ></div>
-    <div
-        class="pt-column"
-        style="--i: 4; height: 100%; flex: 1; background-color: var(--color-light-brown); border-right: solid calc(var(--sfu)*(.0625)) rgba(255, 255, 255, 0.2); transition: none !important;"
-    ></div>
-    <div
-        class="pt-column"
-        style="--i: 5; height: 100%; flex: 1; background-color: var(--color-light-brown); border-right: solid calc(var(--sfu)*(.0625)) rgba(255, 255, 255, 0.2); transition: none !important;"
-    ></div>
-    <div
-        class="pt-column"
-        style="--i: 6; height: 100%; flex: 1; background-color: var(--color-light-brown); border-right: solid  rgba(255, 255, 255, 0.2); transition: none !important;"
-    ></div>
-</div>
+
 
 <!-- Menu Switch -->
 <input id="menu-switch" type="checkbox" style="display: none;" />

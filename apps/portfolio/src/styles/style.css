@@ -27,6 +27,7 @@ body {
 
 #view-container {
   min-height: 100vh;
+  position: relative;
 }
 
 section {

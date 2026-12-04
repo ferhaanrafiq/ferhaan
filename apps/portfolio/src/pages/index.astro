@@ -1,7 +1,6 @@
 ---
 import RootLayout from "../layouts/RootLayout.astro";
 import { socialLinks } from "../config/socialLinks";
-import { site } from "../config/site";
 ---
 
 <RootLayout path="/">
@@ -70,6 +69,9 @@ import { site } from "../config/site";
 				width: 100% !important;
 				height: 100% !important;
 			}
+			.hero-heading {
+				line-height: 0.7 !important;
+			}
 		}
 	</style>
 
@@ -77,7 +79,7 @@ import { site } from "../config/site";
 		<!-- Hero section -->
 
 		<section
-			class="hero-section"
+	        class="hero-section"
 			style="max-width: var(--size-container); width: 100%; height: 100vh; max-height: 1200px; padding-bottom: calc(var(--sfu)*2); display: grid; 
             grid-template-columns: 1fr auto 1fr; align-items: end; justify-content: space-between; width: 100%; margin: 0 auto 0 auto;
         "
@@ -270,40 +272,14 @@ import { site } from "../config/site";
 				style="align-self: center; justify-self: center; display: flex; flex-direction: column; gap: calc(var(--sfu)*2); align-items: center; "
 			>
 				<div
-					style="height: calc(var(--sfu)*9); width: calc(var(--sfu)*9); border-radius: 50%; background-color: var(--color-bg-surface-light); 
-                        border: solid calc(var(--sfu)*.25) var(--color-bg-surface-light); position: relative;"
+					style="height: calc(var(--sfu)*9); width: calc(var(--sfu)*9); border-radius: 50%; background-color: var(--color-bg-surface); 
+                        border: solid calc(var(--sfu)*.25) var(--color-bg-surface); position: relative;"
 				>
 					<img
 						src="/images/farhan-ali.png"
 						alt="Ferhaan Rafiq"
 						style="object-fit: cover; inset: 0; height: 100%; width: 100%; border-radius: 50%;"
 					/>
-					<div
-						style="padding: calc(var(--sfu)*.6) calc(var(--sfu)*1); border-radius: 5rem; background-color: var(--color-bg-surface); 
-                        border: solid calc(var(--sfu)*.1) var(--color-border); position: absolute; top: 50%; transform: translateY(-100%) 
-                        rotate(-7deg); left: 80%;"
-					>
-						<div
-							data-magnetic-inner
-							style="width: max-content; display: flex; justify-content: center; align-items: center; gap: calc(var(--sfu)*.5);"
-						>
-							<svg
-								viewBox="0 0 24 24"
-								fill="currentColor"
-								style="height: 0.85em; width: 0.85em; flex-shrink: 0;"
-							>
-								<path d="M12 2c0 5.523-4.477 10-10 10 5.523 0 10 4.477 10 10 0-5.523 4.477-10 10-10-5.523 0-10-4.477-10-10z"></path>
-							</svg>
-							<span>It's me!</span>
-							<svg
-								viewBox="0 0 24 24"
-								fill="currentColor"
-								style="height: 0.85em; width: 0.85em; flex-shrink: 0;"
-							>
-								<path d="M12 2c0 5.523-4.477 10-10 10 5.523 0 10 4.477 10 10 0-5.523 4.477-10 10-10-5.523 0-10-4.477-10-10z"></path>
-							</svg>
-						</div>
-					</div>
 				</div>
 
 				<h1
@@ -323,58 +299,6 @@ import { site } from "../config/site";
 					style="justify-content: end; display: flex; align-items: center; gap: calc(var(--sfu)*1);"
 					class="hero-btn-container"
 				>
-					<a
-						class="roll-trigger"
-						data-magnetic
-						href={site.subUrl.library}
-						target="_blank"
-						rel="noopener noreferrer"
-						style="padding: calc(var(--sfu)*.4) 
-                        calc(var(--sfu)*1.75) calc(var(--sfu)*.4) calc(var(--sfu)*.4); border-radius: calc(var(--sfu)*5); background-color: var(--color-bg-surface-dark); 
-                        color: var(--color-text-light); display: inline-flex; align-items: center; gap: calc(var(--sfu)*.75); cursor: pointer;
-                        width: fit-content; text-decoration: none; border: calc(var(--sfu)*.0625) solid transparent; box-sizing: border-box;
-                    "
-					>
-						<div
-							style="height: calc(var(--sfu)*2.6); width: calc(var(--sfu)*2.6); border-radius: 50%; background-color: var(--color-bg-surface-dark-secondary);
-                            display: flex; align-items: center; justify-content: center; flex-shrink: 0;"
-						>
-							<svg
-								stroke="currentColor"
-								fill="none"
-								stroke-width="2"
-								viewBox="0 0 24 24"
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								height="1em"
-								width="1em"
-								xmlns="http://www.w3.org/2000/svg"
-							>
-								<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
-								<path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
-							</svg>
-						</div>
-
-						<div
-							data-magnetic-inner
-							style="position: relative; overflow: hidden;"
-						>
-							<p
-								class="text-roll-1"
-								style="transition: transform .7s cubic-bezier(0.075, 0.82, 0.165, 1);"
-							>
-								Research & Essay
-							</p>
-							<p
-								class="text-roll-2"
-								style="transition: transform .7s cubic-bezier(0.075, 0.82, 0.165, 1); position: absolute; 
-                                top: 0; left: 0; transform: translateY(100%);"
-							>
-								Research & Essay
-							</p>
-						</div>
-					</a>
-
 					<a
 						class="roll-trigger"
 						data-magnetic
@@ -550,6 +474,7 @@ import { site } from "../config/site";
 					}
 				}
 			</style>
+
 			<div
 				class="description-paragraph"
 				style="max-width: calc(var(--sfu) * 55); font-size: calc(var(--sfu) * 2.25); text-align: center; font-weight: 500; letter-spacing: -0.02em;"
@@ -565,67 +490,50 @@ import { site } from "../config/site";
 				class="hobby-container"
 				style="display: grid; grid-template-columns: repeat(2, 1fr); gap: calc(var(--sfu)*1);"
 			>
-				<div style="display: flex; gap: calc(var(--sfu)*3); padding: calc(var(--sfu)*1.5) 0 calc(var(--sfu)*3) 0; border-top: calc(var(--sfu)*0.04125) solid var(--color-border-light);">
-					<div style="color: var(--color-text-muted); font-size: calc(var(--sfu)*1);">
-						01
-					</div>
-					<div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*1.5);">
-						<div style="font-size: calc(var(--sfu)*1); -webkit-text-stroke: calc(var(--sfu)*0.015) var(--color-text);">
-							Software Engineer
-						</div>
-						<p style="max-width: calc(var(--sfu)*25); padding-right: calc(var(--sfu)*3);">
-							Designing high-performance backend systems and
+				{[
+					{
+						label: "Software Engineer",
+						para: `Designing high-performance backend systems and
 							modern web architectures, focusing on extreme speed,
-							scalability, and clean code execution.
-						</p>
-					</div>
-				</div>
-				<div style="display: flex; gap: calc(var(--sfu)*3); padding: calc(var(--sfu)*1.5) 0 calc(var(--sfu)*3) 0; border-top: calc(var(--sfu)*0.04125) solid var(--color-border-light);">
-					<div style="color: var(--color-text-muted); font-size: calc(var(--sfu)*1);">
-						02
-					</div>
-					<div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*1.5);">
-						<div style="font-size: calc(var(--sfu)*1); -webkit-text-stroke: calc(var(--sfu)*0.015) var(--color-text);">
-							Researcher
-						</div>
-						<p style="max-width: calc(var(--sfu)*25); padding-right: calc(var(--sfu)*3);">
-							Exploring complex technical domains, analyzing core
+							scalability, and clean code execution.`,
+					},
+					{
+						label: "Researcher",
+						para: `Exploring complex technical domains, analyzing core
 							principles, and documenting findings to bridge
-							theoretical insights with practical implementations.
-						</p>
-					</div>
-				</div>
-				<div style="display: flex; gap: calc(var(--sfu)*3); padding: calc(var(--sfu)*1.5) 0 calc(var(--sfu)*3) 0; border-top: calc(var(--sfu)*0.04125) solid var(--color-border-light);">
-					<div style="color: var(--color-text-muted); font-size: calc(var(--sfu)*1);">
-						03
-					</div>
-					<div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*1.5);">
-						<div style="font-size: calc(var(--sfu)*1); -webkit-text-stroke: calc(var(--sfu)*0.015) var(--color-text);">
-							Writer
-						</div>
-						<p style="max-width: calc(var(--sfu)*25); padding-right: calc(var(--sfu)*3);">
-							Crafting structured essays, philosophical
+							theoretical insights with practical implementations.`,
+					},
+					{
+						label: "Writer",
+						para: `Crafting structured essays, philosophical
 							reflections, and technical guides to distill complex
 							ideas into clear, engaging, and impactful
-							narratives.
-						</p>
-					</div>
-				</div>
-				<div style="display: flex; gap: calc(var(--sfu)*3); padding: calc(var(--sfu)*1.5) 0 calc(var(--sfu)*3) 0; border-top: calc(var(--sfu)*0.04125) solid var(--color-border-light);">
-					<div style="color: var(--color-text-muted); font-size: calc(var(--sfu)*1);">
-						04
-					</div>
-					<div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*1.5);">
-						<div style="font-size: calc(var(--sfu)*1); -webkit-text-stroke: calc(var(--sfu)*0.015) var(--color-text);">
-							Sports Man
-						</div>
-						<p style="max-width: calc(var(--sfu)*25); padding-right: calc(var(--sfu)*3);">
-							Cultivating discipline, sharp tactical focus, and
+							narratives.`,
+					},
+					{
+						label: "Sports Man",
+						para: `Cultivating discipline, sharp tactical focus, and
 							physical endurance through athletic training,
-							competitive gaming, and active sports endeavors.
-						</p>
-					</div>
-				</div>
+							competitive gaming, and active sports endeavors.`,
+					},
+				].map(({ label, para }, i) => (
+					<>
+						<div style="display: flex; gap: calc(var(--sfu)*3); padding: calc(var(--sfu)*1.5) 0 calc(var(--sfu)*3) 0; 
+							border-top: calc(var(--sfu)*0.04125) solid var(--color-border);">
+							<div style="color: var(--color-text-muted); font-size: calc(var(--sfu)*1);">
+								0{i + 1}
+							</div>
+							<div style="display: flex; flex-direction: column; gap: calc(var(--sfu)*1.5);">
+								<div style="font-size: calc(var(--sfu)*1); -webkit-text-stroke: calc(var(--sfu)*0.015) var(--color-text);">
+									{label}
+								</div>
+								<p style="max-width: calc(var(--sfu)*25); padding-right: calc(var(--sfu)*3);">
+									{para}
+								</p>
+							</div>
+						</div>
+					</>
+				))}
 			</div>
 		</section>
 	</main>

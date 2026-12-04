@@ -20,8 +20,49 @@ const metadata: Metadata = {
 ---
 
 <RootLayout path="/about" metadata={metadata}>
-    <main id="swup">
-        About
-        <div style="height: 200vh;"></div>
+    <main
+        id="swup"
+        style="width: 100%; display: flex; flex-direction: column; align-items: center;"
+    >
+        <div style="position: absolute; inset: 0; overflow: hidden; z-index: -1;">
+            <svg
+                id="top-entry-curly-svg"
+                style="color: var(--color-green); z-index: -1; height: auto; width: 100%;;"
+                viewBox="0 0 1200 2600"
+                fill="none"
+                xmlns="http://w3.org"
+            >
+                <path
+                    id="curly-path"
+                    d="M 220 -60
+                        C 300 180, 1080 120, 1080 310
+                        C 1080 480, 740 480, 740 310
+                        C 740 130, 1110 310, 660 440
+                        C 350 530, 120 480, -80 430
+                    "
+                    stroke="currentColor"
+                    stroke-width="calc(var(--sfu)*5)"
+                    vector-effect="non-scaling-stroke"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </svg>
+        </div>
+
+        <div
+            style="width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; gap: calc(var(--sfu)*1.75);
+            padding-top: calc(var(--sfu)*11); max-width: calc(var(--sfu)*40);"
+        >
+            <div style="font-size: calc(var(--sfu)*5.5);  line-height: .95; letter-spacing: calc(var(--sfu)*-.2);">
+                Building my <br /> internet corner
+            </div>
+            <p style="max-width: calc(var(--sfu)*31); line-height: 1.4;">
+                I’m a self-driven builder who loves figuring out how things work
+                and turning random ideas into real digital projects. Whether I'm
+                experimenting with new tools, designing clean
+            </p>
+        </div>
+
+        <div style="padding-top: 50vh;"></div>
     </main>
 </RootLayout>

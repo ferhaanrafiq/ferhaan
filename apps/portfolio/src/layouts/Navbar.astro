@@ -30,10 +30,9 @@ const { path } = Astro.props;
     </a>
 
     <div
-        id="nav-links"
         style="width: fit-content; display: flex; gap: calc(var(--sfu)*3)"
     >
-        <div style="display: flex; align-items: center; gap: calc(var(--sfu)*2.25)">
+        <div id="nav-links" style="display: flex; align-items: center; gap: calc(var(--sfu)*2.25)">
             <a
                 data-active={path == "/" ? true : null}
                 href="/"

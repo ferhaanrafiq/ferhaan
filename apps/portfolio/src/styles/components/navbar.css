@@ -63,7 +63,7 @@
 
  @media (max-width: 768px) {
 
-     #nav-links,
+     .nav-links,
      .nav-btn {
          display: none !important;
      }
